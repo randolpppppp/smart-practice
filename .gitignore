@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+docker/deploy.env
+coverage/
+*.log
+.omx/
+data/
+
+# Local question sources, validation screenshots and machine configuration
+/中级项目真题/
+/历年真题+解析/
+/docs/evidence/
+/.agents/
+/.codex/
+/.aws/
+/.smart-practice-secrets/
+/backups/
+*.sql
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.pfx

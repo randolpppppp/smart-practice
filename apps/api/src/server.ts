@@ -1,0 +1,11 @@
+import { resolve } from 'node:path';
+import { buildApp } from './app.js';
+import { loadDatabase,migrate } from './business/db.js';
+const port=Number(process.env.PORT??'3000');
+if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid PORT');
+if(!process.env.CONFIG_FILE)throw new Error('CONFIG_FILE is required; see docs/本地使用指南.md');
+const {pool,config}=await loadDatabase(process.env.CONFIG_FILE);
+await migrate(pool);
+const app=await buildApp({logger:true,pool,config,...(process.env.STATIC_ROOT?{staticRoot:resolve(process.env.STATIC_ROOT)}:{})});
+for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{void app.close().then(()=>pool.end()).then(()=>process.exit(0)).catch(()=>process.exit(1));});
+await app.listen({port,host:process.env.HOST??'127.0.0.1'});
